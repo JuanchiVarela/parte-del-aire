@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parte del Aire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0010C8;
+      --blue-deep: #00089A;
+      --blue-light: #1A28E0;
+      --accent: #A8C8FF;
+      --white: #FFFFFF;
+      --white-60: rgba(255,255,255,0.6);
+      --white-40: rgba(255,255,255,0.4);
+      --white-25: rgba(255,255,255,0.25);
+      --white-10: rgba(255,255,255,0.1);
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blue);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 65% 20%, var(--blue-light) 0%, var(--blue) 50%, var(--blue-deep) 100%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      top: -150px; right: -120px;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.025);
+      z-index: 0;
+      bottom: -80px; left: -80px;
+      width: 320px; height: 320px;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--white);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-40);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      max-width: 520px;
+    }
+
+    .hero-title span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--white-60);
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      max-width: 380px;
+    }
+
+    /* ── INPUT ── */
+    .input-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin-bottom: 1rem;
+    }
+
+    .main-input {
+      width: 100%;
+      background: var(--white-10);
+      border: 1px solid var(--white-25);
+      border-radius: 50px;
+      padding: 17px 60px 17px 26px;
+      font-size: 15px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .main-input::placeholder { color: var(--white-40); }
+    .main-input:focus {
+      border-color: rgba(168,200,255,0.5);
+      background: rgba(255,255,255,0.13);
+    }
+
+    .input-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .input-btn:hover { background: var(--accent); }
+    .input-btn:active { transform: translateY(-50%) scale(0.95); }
+
+    .hint {
+      font-size: 12px;
+      color: var(--white-25);
+      margin-bottom: 1rem;
+    }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-width: 480px;
+      margin-bottom: 3.5rem;
+    }
+
+    .tag {
+      background: var(--white-10);
+      border: 0.5px solid var(--white-25);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: var(--white-60);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .tag:hover, .tag.active {
+      background: rgba(168,200,255,0.15);
+      color: var(--accent);
+      border-color: rgba(168,200,255,0.4);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--white-40);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-div {
+      width: 1px;
+      height: 32px;
+      background: var(--white-25);
+    }
+
+    /* ── PROTOCOL VIEW ── */
+    #protocol-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow-y: auto;
+      background: radial-gradient(ellipse at 60% 10%, var(--blue-light) 0%, var(--blue) 45%, var(--blue-deep) 100%);
+    }
+
+    #protocol-view.visible { display: block; }
+
+    .protocol-nav {
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      background: var(--white-10);
+      border: 0.5px solid var(--white-25);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: var(--white-60);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover { color: var(--white); border-color: var(--white-40); }
+
+    .protocol-body {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 5rem;
+    }
+
+    .protocol-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 0.5px solid var(--white-25);
+    }
+
+    .protocol-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-40);
+      margin-bottom: 0.75rem;
+    }
+
+    .protocol-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .protocol-meta {
+      font-size: 13px;
+      color: var(--white-40);
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-40);
+      margin-bottom: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .protocol-intro {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--white-60);
+    }
+
+    .phase-card {
+      background: var(--white-10);
+      border: 0.5px solid var(--white-25);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .phase-card-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      opacity: 0.8;
+    }
+
+    .phase-card-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .nugget-card {
+      background: rgba(168,200,255,0.08);
+      border: 0.5px solid rgba(168,200,255,0.25);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .nugget-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    .cierre-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--white-60);
+      margin-top: 0.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 12px;
+      color: var(--white-25);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.4s ease forwards; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .breath-indicator {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--white-40);
+      margin: 0 auto 2rem;
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      nav { padding: 1.25rem 1.25rem; }
+      .hero { padding: 1.5rem 1.25rem 3rem; }
+      .stats { gap: 1.5rem; }
+      .protocol-body { padding: 1rem 1.25rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-orb"></div>
+
+<!-- PANTALLA DE INICIO -->
+<div class="page" id="home-view">
+  <nav>
+    <div class="nav-logo">Parte del Aire</div>
+    <div class="nav-dot"></div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Breathwork en español</div>
+    <h1 class="hero-title">¿Cómo estás<br><span>ahora mismo?</span></h1>
+    <p class="hero-sub">Describilo con tus palabras.<br>El resto lo hacemos juntos.</p>
+
+    <div class="input-wrap">
+      <input
+        class="main-input"
+        id="main-input"
+        type="text"
+        placeholder="Estoy ansioso, con la cabeza llena..."
+        onkeydown="if(event.key==='Enter') handleInput()"
+      >
+      <button class="input-btn" onclick="handleInput()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 13V3M3 8l5-5 5 5" stroke="#0010C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hint">o elegí un estado</div>
+
+    <div class="tags">
+      <div class="tag" onclick="selectTag(this, 'ansioso')">ansioso</div>
+      <div class="tag" onclick="selectTag(this, 'sin energía')">sin energía</div>
+      <div class="tag" onclick="selectTag(this, 'mal humor')">mal humor</div>
+      <div class="tag" onclick="selectTag(this, 'triste')">triste</div>
+      <div class="tag" onclick="selectTag(this, 'mente acelerada')">mente acelerada</div>
+      <div class="tag" onclick="selectTag(this, 'quiero ir más profundo')">quiero ir más profundo</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">sesiones</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">5–30'</span>
+        <span class="stat-label">por protocolo</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">gratis</span>
+        <span class="stat-label">siempre</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>Buenos Aires · 2025</footer>
+</div>
+
+<!-- PANTALLA DE PROTOCOLO -->
+<div id="protocol-view">
+  <div class="protocol-nav">
+    <button class="back-btn" onclick="goBack()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      volver
+    </button>
+    <div class="nav-logo" style="font-size:15px; opacity:0.6;">Parte del Aire</div>
+  </div>
+
+  <div class="protocol-body">
+    <div class="breath-indicator"></div>
+    <div id="protocol-content" class="fade-up"></div>
+  </div>
+</div>
+
+<script>
+  const protocolos = {
+    ansioso: {
+      titulo: "Freno de mano",
+      tecnica: "Respiración coherente · espiración extendida",
+      duracion: "5 minutos",
+      intro: "No hace falta que estés cómodo todavía. Por los próximos cinco minutos no tenés que resolver nada. Notá dónde está tu mente ahora mismo — no para cambiarla, solo para verla.",
+      fases: [
+        { nombre: "Regulación · 2 minutos", texto: "Inhalá por la nariz en 4 tiempos. Exhalá en 6. Lento, sin forzar. La expiración más larga que la inspiración le está diciendo algo muy concreto a tu sistema nervioso. Repetí sin apuro." },
+        { nombre: "Apnea · 1 minuto", texto: "Al final de una exhalación normal, quedate sin aire. Sin tensión, sin aguantar con fuerza. Solo pausa. Cuando sientas el primer impulso real de inhalar, respirá suave." },
+        { nombre: "Retorno · 2 minutos", texto: "Volvé al ciclo 4-6. Si la mente se fue, no importa — volvé al sonido del aire entrando por la nariz. Siempre está ahí." }
+      ],
+      nugget: "¿Quién está ansioso? ¿Hay alguien separado de la ansiedad, mirándola desde afuera — o la ansiedad y el que la observa son la misma cosa?",
+      cierre: "Tres respiraciones normales. Abrí los ojos despacio. No hace falta que estés bien. Alcanza con estar un poco más acá."
+    },
+    "sin energía": {
+      titulo: "Encendido lento",
+      tecnica: "Respiración activadora · ciclos cortos",
+      duracion: "8 minutos",
+      intro: "No te estamos pidiendo que te entusiasmes. Solo que respires un poco más rápido que de costumbre. El cuerpo hace el resto.",
+      fases: [
+        { nombre: "Activación · 3 minutos", texto: "Respiraciones por la nariz, ritmo moderado — más rápido que lo normal pero sin hiperventilar. Inhalá en 2, exhalá en 2. Dejá que el movimiento sea el que te despierte." },
+        { nombre: "Retención lleno · 30 segundos", texto: "Inhalá profundo y quedate con el aire adentro. Sentí cómo el cuerpo se expande. Aguantá lo que puedas sin forzar." },
+        { nombre: "Normalización · 4 minutos", texto: "Volvé a un ritmo natural. Notá si algo cambió — temperatura, claridad, sensaciones. No hace falta que sea dramático." }
+      ],
+      nugget: "Si el cansancio fuera solo una historia que te contás, ¿qué estarías haciendo ahora mismo?",
+      cierre: "Estirá los brazos, respirá profundo una vez. Llevá esa energía a lo que sigue."
+    },
+    "mal humor": {
+      titulo: "Descomprimir",
+      tecnica: "Exhalación forzada · liberación",
+      duracion: "7 minutos",
+      intro: "El mal humor tiene una función. No lo vamos a ignorar ni a disolver con positivismo. Vamos a darle un canal físico — que el cuerpo lo procese donde la mente no puede.",
+      fases: [
+        { nombre: "Descarga · 2 minutos", texto: "Inhalá profundo por la nariz. Exhalá fuerte por la boca — como si sacaras algo. No tiene que ser elegante. Repetí con intención." },
+        { nombre: "Regulación · 3 minutos", texto: "Ahora más suave. Inhalá en 4, exhalá en 6. Dejá que el ritmo te baje. Sin forzar el cambio de estado." },
+        { nombre: "Quietud · 2 minutos", texto: "Respiración natural. Simplemente notá lo que queda. Sin juicio sobre lo que quedó." }
+      ],
+      nugget: "¿Contra quién o qué está peleando tu mal humor? ¿Esa pelea está sucediendo ahora — o la estás reviviendo?",
+      cierre: "No hace falta que el humor cambie completamente. Alcanza con un poco más de espacio entre vos y lo que sentís."
+    },
+    "mente acelerada": {
+      titulo: "Un solo hilo",
+      tecnica: "Atención anclada en respiración",
+      duracion: "10 minutos",
+      intro: "La mente acelerada no necesita que la pares. Necesita algo a lo que anclarse. Ese algo es el aire entrando y saliendo por tu nariz — nada más.",
+      fases: [
+        { nombre: "Anclaje · 4 minutos", texto: "Respiración natural, solo por la nariz. Tu único trabajo es sentir el aire en las fosas nasales — la temperatura, la textura. Cada vez que la mente se vaya, volvés. Sin drama." },
+        { nombre: "Ciclo largo · 4 minutos", texto: "Inhalá en 5, exhalá en 7. Muy lento. Si perdés la cuenta, empezás de nuevo. Eso también es la práctica." },
+        { nombre: "Sin contar · 2 minutos", texto: "Soltá los números. Respirá nomás. Notá qué tan diferente se siente el silencio ahora." }
+      ],
+      nugget: "De todos los pensamientos que tuviste en los últimos 5 minutos, ¿cuántos pasaron? ¿Quién los vio pasar?",
+      cierre: "Antes de abrir los ojos, tomá un segundo. Ese segundo es tuyo."
+    },
+    "quiero ir más profundo": {
+      titulo: "Estado alterado",
+      tecnica: "Hiperventilación controlada · ciclos Wim Hof",
+      duracion: "20 minutos",
+      intro: "Esto no es relajación. Es una alteración deliberada de tu estado de consciencia usando solo la respiración. Hacelo acostado, en un lugar seguro, sin planes después. Si en algún momento sentís mareos o cosquilleo intenso, es normal — es parte del proceso.",
+      fases: [
+        { nombre: "Ronda 1 · 30 respiraciones", texto: "Inhalaciones profundas y rápidas por la nariz, exhalaciones pasivas por la boca. Sin pausa entre respiraciones. Ritmo constante." },
+        { nombre: "Apnea 1 · hasta 2 minutos", texto: "Al final de una exhalación, quedate sin aire. Sin forzar. Simplemente quieto. Dejá que la pregunta llegue sola." },
+        { nombre: "Rondas 2 y 3", texto: "Repetí el ciclo dos veces más. Cada apnea puede ser más larga. La tercera ronda es donde más pasa — dejale espacio." }
+      ],
+      nugget: "En este silencio — ¿hay alguien escuchando? ¿O solo hay escucha?",
+      cierre: "Cuando vuelvas, hacelo despacio. No hay apuro. Lo que apareció ya está."
+    },
+    triste: {
+      titulo: "Acá estás",
+      tecnica: "Respiración lenta y profunda · sostén parasimpático",
+      duracion: "12 minutos",
+      intro: "No estamos acá para que la tristeza se vaya. Estamos acá para que no tengas que cargarla solo. Encontrá una posición cómoda — acostado si podés. No hace falta hacer nada bien.",
+      fases: [
+        { nombre: "Llegada · 3 minutos", texto: "Respiraciones lentas y profundas, sin ritmo forzado. Solo dejá que el cuerpo se expanda con cada inhalación. La exhalación es un soltar — no un esfuerzo. Si aparecen lágrimas, están bien. No las invitamos ni las mandamos a ningún lado." },
+        { nombre: "Sostén · 5 minutos", texto: "Inhalá en 4, sostené el aire adentro en 4, exhalá en 6. La retención llena — con el pecho expandido — es físicamente la sensación de ser sostenido. Repetila sin apuro. Si en algún momento querés soltar un suspiro largo, hacelo." },
+        { nombre: "Quietud · 4 minutos", texto: "Respiración natural. Sin técnica. Solo notá el peso de tu cuerpo contra la superficie donde estás. Ese peso es real. Vos estás acá." }
+      ],
+      nugget: "¿La tristeza es tuya — o simplemente está pasando por vos? ¿Hay diferencia?",
+      cierre: "Antes de moverte, poné una mano en el pecho. Sentí el calor. Eso también es vos. Cuando estés listo, volvé despacio."
+    }
+  };
+
+  function matchEstado(input) {
+    const txt = input.toLowerCase();
+    if (txt.includes('ansios') || txt.includes('nerv') || txt.includes('angustia')) return 'ansioso';
+    if (txt.includes('energi') || txt.includes('cansa') || txt.includes('apati') || txt.includes('sin ganas')) return 'sin energía';
+    if (txt.includes('humor') || txt.includes('irrit') || txt.includes('enojad') || txt.includes('bravo') || txt.includes('mal')) return 'mal humor';
+    if (txt.includes('aceler') || txt.includes('cabeza') || txt.includes('pens') || txt.includes('mente')) return 'mente acelerada';
+    if (txt.includes('profund') || txt.includes('explor') || txt.includes('alter') || txt.includes('medita')) return 'quiero ir más profundo';
+    if (txt.includes('trist') || txt.includes('llor') || txt.includes('pena') || txt.includes('dolor') || txt.includes('vaci') || txt.includes('bajon') || txt.includes('baj')) return 'triste';
+    return 'ansioso';
+  }
+
+  function selectTag(el, estado) {
+    document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    setTimeout(() => showProtocol(estado), 200);
+  }
+
+  function handleInput() {
+    const val = document.getElementById('main-input').value.trim();
+    if (!val) return;
+    const estado = matchEstado(val);
+    showProtocol(estado);
+  }
+
+  function showProtocol(estado) {
+    const p = protocolos[estado];
+    if (!p) return;
+
+    const fasesHTML = p.fases.map(f => `
+      <div class="phase-card">
+        <div class="phase-card-label">${f.nombre}</div>
+        <div class="phase-card-text">${f.texto}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('protocol-content').innerHTML = `
+      <div class="protocol-header">
+        <div class="protocol-label">Tu protocolo</div>
+        <div class="protocol-title">${p.titulo}</div>
+        <div class="protocol-meta">${p.tecnica} · ${p.duracion}</div>
+      </div>
+
+      <div class="section-label">Antes de empezar</div>
+      <p class="protocol-intro">${p.intro}</p>
+
+      <div class="section-label">La sesión</div>
+      ${fasesHTML}
+
+      <div class="section-label">Para llevar</div>
+      <div class="nugget-card">
+        <div class="phase-card-label" style="margin-bottom:10px;">Para llevar</div>
+        <div class="nugget-text">"${p.nugget}"</div>
+      </div>
+
+      <div class="section-label">Para cerrar</div>
+      <p class="cierre-text">${p.cierre}</p>
+    `;
+
+    const view = document.getElementById('protocol-view');
+    view.classList.add('visible');
+    view.scrollTop = 0;
+    document.getElementById('home-view').style.display = 'none';
+  }
+
+  function goBack() {
+    document.getElementById('protocol-view').classList.remove('visible');
+    document.getElementById('home-view').style.display = 'flex';
+    document.getElementById('main-input').value = '';
+    document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+  }
+</script>
+
+</body>
+</html>
